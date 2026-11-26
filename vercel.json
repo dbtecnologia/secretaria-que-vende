@@ -1,0 +1,8 @@
+{
+  "framework": "nextjs",
+  "installCommand": "pnpm install --frozen-lockfile --ignore-scripts",
+  "buildCommand": "pnpm --filter @sqv/web build",
+  "outputDirectory": "apps/web/.next",
+  "devCommand": "pnpm --filter @sqv/web dev"
+}
+
