@@ -4,6 +4,7 @@
 create schema if not exists private;
 revoke all on schema private from public;
 revoke all on schema private from anon, authenticated;
+grant usage on schema private to authenticated;
 
 drop policy if exists "admins manage memberships" on public.memberships;
 drop policy if exists "members read tenants" on public.tenants;
