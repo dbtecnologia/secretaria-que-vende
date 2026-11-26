@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "outDir": "./dist", "declaration": true, "emitDecoratorMetadata": true, "experimentalDecorators": true, "sourceMap": true },
+  "compilerOptions": { "outDir": "./dist", "noEmit": false, "module": "CommonJS", "moduleResolution": "Node", "declaration": true, "emitDecoratorMetadata": true, "experimentalDecorators": true, "sourceMap": true },
   "include": ["src/**/*.ts"]
 }
 
