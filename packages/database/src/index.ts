@@ -1,8 +1,6 @@
 import { createBrowserClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
-
 export type Database = {
   public: {
     Tables: {
@@ -18,9 +16,9 @@ export type Database = {
 };
 
 export function createBrowserSupabaseClient(): SupabaseClient<Database> | null {
-  const url = env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // Use direct references so Next.js inlines NEXT_PUBLIC_* values in the browser bundle.
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key || url.includes("your-project")) return null;
   return createBrowserClient<Database>(url, key);
 }
-
